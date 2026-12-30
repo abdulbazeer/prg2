@@ -18,6 +18,7 @@
         <?php } ?>
 
         <form action="display_results.php" method="post">
+
             <div id="data">
                 <label>Investment Amount:</label>
                 <input type="text" name="investment" value=""/><br />
@@ -33,6 +34,7 @@
                 <label>&nbsp;</label>
                 <input type="submit" value="Calculate"/><br />
             </div>
+
         </form>
     </div>
 </body>
