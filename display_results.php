@@ -11,38 +11,35 @@ $error_message = '';
 // Validate investment
 if ($investment === '') {
     $error_message = 'Investment is a required field.';
-}
-elseif (!is_numeric($investment)) {
+} elseif (!is_numeric($investment)) {
     $error_message = 'Investment must be a valid number.';
-}
-elseif ((float)$investment <= 0) {
+} elseif ((float)$investment <= 0) {
     $error_message = 'Investment must be greater than zero.';
 }
 
 // Validate interest rate
 elseif ($interest_rate === '') {
     $error_message = 'Interest rate is a required field.';
-}
-elseif (!is_numeric($interest_rate)) {
+} elseif (!is_numeric($interest_rate)) {
     $error_message = 'Interest rate must be a valid number.';
-}
-elseif ((float)$interest_rate <= 0 || (float)$interest_rate > 15) {
-    $error_message = 'Interest rate must be greater than zero and less than or equal to 15.';
+} elseif ((float)$interest_rate <= 0) {
+    $error_message = 'Interest rate must be greater than zero.';
+} elseif ((float)$interest_rate > 15) {
+    $error_message = 'Interest rate must not exceed 15.';
 }
 
 // Validate years
 elseif ($years === '') {
     $error_message = 'Years is a required field.';
-}
-elseif (!is_numeric($years)) {
+} elseif (!is_numeric($years)) {
     $error_message = 'Years must be a valid number.';
-}
-elseif ((float)$years <= 0 || (float)$years > 50 ||
-        (float)$years != (int)$years) {
-    $error_message = 'Years must be greater than zero and less than or equal to 50.';
+} elseif ((float)$years <= 0) {
+    $error_message = 'Years must be greater than zero.';
+} elseif ((float)$years > 50 || (float)$years != (int)$years) {
+    $error_message = 'Years must not exceed 50.';
 }
 
-// Return to index if errors exist
+// If errors exist, return to index
 if ($error_message !== '') {
     include('index.php');
     exit();
@@ -61,12 +58,12 @@ for ($i = 1; $i <= $years; $i++) {
         ($future_value * $interest_rate * 0.01);
 }
 
-// Format output
+// Format values
 $investment_f = '$' . number_format($investment, 2);
 $yearly_rate_f = $interest_rate . '%';
 $future_value_f = '$' . number_format($future_value, 2);
 
-// Current date
+// Dynamic date
 $today = date('d/m/Y');
 
 ?>
