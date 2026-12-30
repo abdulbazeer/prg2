@@ -9,38 +9,34 @@
 </head>
 
 <body>
-<div id="content">
+    <div id="content">
+        <h1>Future Value Calculator</h1>
 
-    <h1>Future Value Calculator</h1>
+        <?php if (!empty($error_message)) { ?>
+            <p class="error">
+                <?php echo htmlspecialchars($error_message); ?>
+            </p>
+        <?php } ?>
 
-    <?php if (!empty($error_message)) { ?>
-        <p class="error">
-            <?php echo htmlspecialchars($error_message); ?>
-        </p>
-    <?php } ?>
+        <form action="display_results.php" method="post">
 
-    <form action="display_results.php" method="post">
+            <div id="data">
+                <label>Investment Amount:</label>
+                <input type="text" name="investment" value=""/><br />
 
-        <div id="data">
+                <label>Yearly Interest Rate:</label>
+                <input type="text" name="interest_rate" value=""/><br />
 
-            <label>Investment Amount:</label>
-            <input type="text" name="investment" value=""/><br />
+                <label>Number of Years:</label>
+                <input type="text" name="years" value=""/><br />
+            </div>
 
-            <label>Yearly Interest Rate:</label>
-            <input type="text" name="interest_rate" value=""/><br />
+            <div id="buttons">
+                <label>&nbsp;</label>
+                <input type="submit" value="Calculate"/><br />
+            </div>
 
-            <label>Number of Years:</label>
-            <input type="text" name="years" value=""/><br />
-
-        </div>
-
-        <div id="buttons">
-            <label>&nbsp;</label>
-            <input type="submit" value="Calculate"/><br />
-        </div>
-
-    </form>
-
-</div>
+        </form>
+    </div>
 </body>
 </html>
