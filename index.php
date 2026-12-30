@@ -1,6 +1,7 @@
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <title>Future Value Calculator</title>
@@ -8,34 +9,38 @@
 </head>
 
 <body>
-    <div id="content">
-        <h1>Future Value Calculator</h1>
+<div id="content">
 
-        <?php if (!empty($error_message)) { ?>
-            <p class="error">
-                <?php echo htmlspecialchars($error_message); ?>
-            </p>
-        <?php } ?>
+    <h1>Future Value Calculator</h1>
 
-        <form action="display_results.php" method="post">
+    <?php if (!empty($error_message)) { ?>
+        <p class="error">
+            <?php echo htmlspecialchars($error_message); ?>
+        </p>
+    <?php } ?>
 
-            <div id="data">
-                <label>Investment Amount:</label>
-                <input type="text" name="investment" value=""/><br />
+    <form action="display_results.php" method="post">
 
-                <label>Yearly Interest Rate:</label>
-                <input type="text" name="interest_rate" value=""/><br />
+        <div id="data">
 
-                <label>Number of Years:</label>
-                <input type="text" name="years" value=""/><br />
-            </div>
+            <label>Investment Amount:</label>
+            <input type="text" name="investment" value=""/><br />
 
-            <div id="buttons">
-                <label>&nbsp;</label>
-                <input type="submit" value="Calculate"/><br />
-            </div>
+            <label>Yearly Interest Rate:</label>
+            <input type="text" name="interest_rate" value=""/><br />
 
-        </form>
-    </div>
+            <label>Number of Years:</label>
+            <input type="text" name="years" value=""/><br />
+
+        </div>
+
+        <div id="buttons">
+            <label>&nbsp;</label>
+            <input type="submit" value="Calculate"/><br />
+        </div>
+
+    </form>
+
+</div>
 </body>
 </html>
