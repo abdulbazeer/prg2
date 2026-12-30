@@ -10,7 +10,6 @@ body {
     padding: 20px;
     background: white;
     border: 2px solid navy;
-    border-radius: 5px;
 }
 
 h1 {
@@ -28,14 +27,11 @@ label {
     float: left;
     width: 15em;
     margin-bottom: .5em;
-    padding: 4px;
 }
 
 #buttons input {
     float: left;
     margin-bottom: .5em;
-    padding: 5px 15px;
-    cursor: pointer;
 }
 
 br {
